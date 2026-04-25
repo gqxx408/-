@@ -1,0 +1,46 @@
+# Project: island
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o game.o island.o player.o factory.o bridge.o renderer.o
+LINKOBJ  = main.o game.o island.o player.o factory.o bridge.o renderer.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib" -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib" -static-libgcc -L"C:/glew/glew-2.3.1/lib/Release/x64" -L"C:/glfw/glfw-3.4.bin.WIN64/lib-mingw-w64" -L"C:/Users/William Guo/Documents/trae_projects/1" -lstdc++ -lglew32 -lglfw3 -lgdi32 -lopengl32 -lwinmm -lgdi32
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/glew/glew-2.3.1/include" -I"C:/glfw/glfw-3.4.bin.WIN64/include" -I"C:/Users/William Guo/Documents/trae_projects/1"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++" -I"C:/glew/glew-2.3.1/include" -I"C:/glfw/glfw-3.4.bin.WIN64/include" -I"C:/Users/William Guo/Documents/trae_projects/1"
+BIN      = island.exe
+CXXFLAGS = $(CXXINCS) -std=c++14 -Wall -Wextra -m64
+CFLAGS   = $(INCS) -std=c++14 -Wall -Wextra -m64
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\DevCpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+game.o: game.cpp
+	$(CPP) -c game.cpp -o game.o $(CXXFLAGS)
+
+island.o: island.cpp
+	$(CPP) -c island.cpp -o island.o $(CXXFLAGS)
+
+player.o: player.cpp
+	$(CPP) -c player.cpp -o player.o $(CXXFLAGS)
+
+factory.o: factory.cpp
+	$(CPP) -c factory.cpp -o factory.o $(CXXFLAGS)
+
+bridge.o: bridge.cpp
+	$(CPP) -c bridge.cpp -o bridge.o $(CXXFLAGS)
+
+renderer.o: renderer.cpp
+	$(CPP) -c renderer.cpp -o renderer.o $(CXXFLAGS)
